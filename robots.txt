@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://djtrnec.github.io/sitemap.xml
