@@ -13,6 +13,16 @@
   <script defer src="app.js"></script>
   <script defer src="music-config.js"></script>
   <script defer src="music-player.js"></script>
+  <style>
+    .dj-card-panel{padding:clamp(18px,3vw,32px);max-width:950px;margin-top:24px}
+    .dj-card-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}
+    .dj-card-previews figure{margin:0;min-width:0}
+    .dj-card-previews img{display:block;width:100%;height:auto;aspect-ratio:85/55;border-radius:8px;border:1px solid #936a2e}
+    .dj-card-previews figcaption{font-size:17px;color:var(--muted);margin:7px 0 0;text-align:center}
+    .dj-card-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+    .dj-card-panel .dj-card-actions .cta{margin:0;font-size:clamp(18px,2vw,24px)}
+    @media(max-width:650px){.dj-card-actions>*{width:100%;text-align:center}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Preskočiť navigáciu</a>
@@ -139,6 +149,27 @@
     <section class="view subpage" data-view="kontakt" hidden>
       <div class="page-heading"><a href="#uvod" class="back">‹ Úvod</a><h1>Kontakt</h1><p>Hudba spája. Ozvite sa.</p></div>
       <div class="panel contact-panel"><h2>DJ TRNEC – OLDIES EXPERIENCE</h2><div id="contact-details"></div><div class="socials" data-socials></div><a class="cta cta-gold" href="#rezervacia">REZERVOVAŤ DJ-A</a></div>
+      <section class="panel dj-card-panel" aria-labelledby="dj-card-heading">
+        <h2 id="dj-card-heading">Digitálna vizitka</h2>
+        <div class="dj-card-previews">
+          <figure>
+            <a href="DJ-TRNEC-Vizitka-Predna.png" target="_blank" rel="noopener noreferrer" aria-label="Otvoriť prednú stranu vizitky">
+              <img src="DJ-TRNEC-Vizitka-Predna.png" width="1005" height="651" alt="Predná strana vizitky DJ TRNEC – Oldies Experience" loading="lazy">
+            </a>
+            <figcaption>Predná strana</figcaption>
+          </figure>
+          <figure>
+            <a href="DJ-TRNEC-Vizitka-Zadna.png" target="_blank" rel="noopener noreferrer" aria-label="Otvoriť zadnú stranu vizitky">
+              <img src="DJ-TRNEC-Vizitka-Zadna.png" width="1005" height="651" alt="Zadná strana vizitky s telefónom, e-mailom a QR kódom na web" loading="lazy">
+            </a>
+            <figcaption>Zadná strana</figcaption>
+          </figure>
+        </div>
+        <div class="dj-card-actions">
+          <a class="cta cta-gold" href="DJ-TRNEC-Vizitka.pdf" download>STIAHNUŤ VIZITKU (PDF)</a>
+          <a class="small-button" href="DJ-TRNEC-Kontakt.vcf" download>Uložiť kontakt do telefónu</a>
+        </div>
+      </section>
     </section>
   </main>
   <section class="mp-section" id="oldies-player" aria-label="DJ TRNEC – Oldies Player">
