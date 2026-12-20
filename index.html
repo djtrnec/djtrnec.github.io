@@ -108,7 +108,9 @@
     <section class="view subpage" data-view="rezervacia" hidden>
       <div class="page-heading"><a href="#uvod" class="back">‹ Úvod</a><h1>Rezervácia DJ-a</h1><p>Pripravte nezabudnuteľný oldies večer.</p></div>
       <div class="reservation-grid">
-        <form id="booking" class="panel form-panel">
+        <form id="booking" class="panel form-panel" action="https://formspree.io/f/moewkekq" method="POST">
+          <input type="hidden" name="_subject" value="DJ TRNEC – nový rezervačný dopyt">
+          <div hidden aria-hidden="true"><label>Nechajte prázdne<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
           <h2>Nezáväzný dopyt</h2>
           <div class="form-grid">
             <label>Meno a priezvisko <span>*</span><input name="name" autocomplete="name" required placeholder="Vaše meno"></label>
@@ -119,10 +121,11 @@
             <label>Typ podujatia <span>*</span><select name="type" required><option value="">Vyberte typ</option><option>Oldies party</option><option>Oslava</option><option>Firemná akcia</option><option>Klubové podujatie</option><option>Iné</option></select></label>
           </div>
           <label>Hudobné želania a ďalšie informácie<textarea name="message" rows="4" placeholder="Približný čas, počet hostí, hudobný štýl…"></textarea></label>
-          <p class="muted">Dopyt nie je potvrdenou rezerváciou. Údaje z formulára sa automaticky nikam neodosielajú.</p>
-          <button type="submit" class="cta cta-gold">PRIPRAVIŤ DOPYT</button>
+          <p class="muted">Dopyt nie je potvrdenou rezerváciou. Odoslaním formulára sa zadané údaje poskytnú DJ TRNEC prostredníctvom služby Formspree na vybavenie vášho dopytu.</p>
+          <button type="submit" class="cta cta-gold" id="booking-submit">ODOSLAŤ DOPYT</button>
+          <p id="booking-feedback" class="muted" role="status" aria-live="polite"></p>
           <div id="booking-result" hidden>
-            <h3>Váš pripravený dopyt</h3><p id="booking-info"></p><textarea id="booking-text" rows="8" readonly aria-label="Text rezervačného dopytu"></textarea>
+            <h3>Náhradný spôsob odoslania</h3><p id="booking-info"></p><textarea id="booking-text" rows="8" readonly aria-label="Text rezervačného dopytu"></textarea>
             <div class="result-actions"><button type="button" id="copy-booking" class="small-button">Kopírovať text</button><button type="button" id="download-booking" class="small-button">Stiahnuť ako TXT</button><a id="email-booking" class="small-button" hidden>Otvoriť e-mail</a></div>
             <p id="booking-status" role="status"></p>
           </div>
@@ -132,7 +135,7 @@
     </section>
     <section class="view subpage" data-view="kontakt" hidden>
       <div class="page-heading"><a href="#uvod" class="back">‹ Úvod</a><h1>Kontakt</h1><p>Hudba spája. Ozvite sa.</p></div>
-      <div class="panel contact-panel"><h2>DJ TRNEC – OLDIES EXPERIENCE</h2><div id="contact-details"></div><div class="socials" data-socials></div><a class="cta cta-gold" href="#rezervacia">PRIPRAVIŤ DOPYT</a></div>
+      <div class="panel contact-panel"><h2>DJ TRNEC – OLDIES EXPERIENCE</h2><div id="contact-details"></div><div class="socials" data-socials></div><a class="cta cta-gold" href="#rezervacia">REZERVOVAŤ DJ-A</a></div>
     </section>
   </main>
   <footer class="footer">

@@ -51,12 +51,12 @@ function textElement(tag,text,cls){
   const el=document.createElement(tag);el.textContent=text||"";
   if(cls)el.className=cls;return el;
 }
-const networkDefs=[["youtube","YouTube","▶"],["facebook","Facebook","f"],["discord","Discord","●●"]];
+const networkDefs=[["youtube","YouTube – Pavol Trník","▶","youtube"],["facebook","Facebook – DJ TRNEC","f","facebook"],["facebookPersonal","Facebook – Pavol Trník","f","facebook"]];
 for(const root of qsa("[data-socials]")){
-  for(const [key,name,symbol] of networkDefs){
+  for(const [key,name,symbol,networkClass] of networkDefs){
     const url=safeExternal(cfg.social?.[key]);
     const el=document.createElement(url?"a":"span");
-    el.className="social "+key;el.textContent=symbol;
+    el.className="social "+networkClass;el.textContent=symbol;
     el.setAttribute("aria-label",url?name:name+" – odkaz zatiaľ nie je doplnený");
     el.title=url?name:name+" – odkaz zatiaľ nie je doplnený";
     if(url){el.href=url;el.target="_blank";el.rel="noopener noreferrer"}
@@ -133,6 +133,12 @@ if(typeof cfg.phone==="string"&&cfg.phone.trim()){
 }
 if(typeof cfg.location==="string"&&cfg.location.trim())contact.append(textElement("p","Lokalita: "+cfg.location));
 if(!contact.children.length)contact.append(textElement("p","Kontaktné údaje budú doplnené."));
+for(const [key,name] of networkDefs){
+  const url=safeExternal(cfg.social?.[key]);
+  if(!url)continue;
+  const p=textElement("p","");
+  const a=textElement("a",name);a.href=url;a.target="_blank";a.rel="noopener noreferrer";p.append(a);contact.append(p);
+}
 const booking=qs("#booking");
 const dateField=booking.elements.date;
 const now=new Date();
@@ -140,24 +146,56 @@ const localToday=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),Str
 dateField.min=localToday;
 const bookingText=qs("#booking-text");
 const bookingStatus=qs("#booking-status");
-booking.addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!booking.reportValidity())return;
-  const form=new FormData(booking);
+const bookingFeedback=qs("#booking-feedback");
+const bookingSubmit=qs("#booking-submit");
+const bookingResult=qs("#booking-result");
+function fallbackBooking(form){
   const output=["NEZÁVÄZNÝ DOPYT – DJ TRNEC","", "Meno: "+form.get("name"),"E-mail: "+form.get("email"),"Telefón: "+(form.get("phone")||"neuvedený"),"Termín: "+formatDate(form.get("date")),"Miesto: "+form.get("venue"),"Typ podujatia: "+form.get("type"),"", "Ďalšie informácie: "+(form.get("message")||"neuvedené")].join("\n");
   bookingText.value=output;
   bookingStatus.textContent="";
-  qs("#booking-result").hidden=false;
+  bookingResult.hidden=false;
   const send=qs("#email-booking");
   if(validEmail(cfg.email)){
     send.hidden=false;
     send.href="mailto:"+cfg.email+"?subject="+encodeURIComponent("Nezáväzný dopyt – DJ TRNEC")+"&body="+encodeURIComponent(output);
-    qs("#booking-info").textContent="Text je pripravený. Môžete ho otvoriť vo svojej e-mailovej aplikácii a odoslať DJ-ovi.";
+    qs("#booking-info").textContent="Dopyt môžete skopírovať alebo odoslať DJ-ovi zo svojej e-mailovej aplikácie. Ak si nie ste istí, či už bol doručený, overte si to s DJ-om.";
   }else{
     send.hidden=true;
-    qs("#booking-info").textContent="E-mail DJ-a zatiaľ nie je doplnený. Dopyt môžete skopírovať alebo stiahnuť a poslať po dohode.";
+    qs("#booking-info").textContent="Dopyt môžete skopírovať alebo stiahnuť a poslať po dohode.";
   }
-  qs("#booking-result").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+booking.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(bookingSubmit.disabled||!booking.reportValidity())return;
+  const form=new FormData(booking);
+  bookingResult.hidden=true;
+  bookingStatus.textContent="";
+  bookingFeedback.textContent="Odosielam dopyt…";
+  bookingSubmit.disabled=true;
+  bookingSubmit.textContent="ODOSIELAM…";
+  booking.setAttribute("aria-busy","true");
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(booking.action,{
+      method:"POST",
+      body:form,
+      headers:{"Accept":"application/json"},
+      signal:controller.signal
+    });
+    if(!response.ok)throw new Error("Formspree HTTP "+response.status);
+    bookingFeedback.textContent="✅ Ďakujeme! Váš dopyt bol úspešne odoslaný na spracovanie. Termín potvrdí DJ TRNEC individuálne.";
+    booking.reset();
+    bookingText.value="";
+  }catch{
+    bookingFeedback.textContent="⚠️ Nepodarilo sa potvrdiť odoslanie dopytu. Skontrolujte pripojenie alebo použite náhradný spôsob nižšie.";
+    fallbackBooking(form);
+  }finally{
+    clearTimeout(timeout);
+    bookingSubmit.disabled=false;
+    bookingSubmit.textContent="ODOSLAŤ DOPYT";
+    booking.setAttribute("aria-busy","false");
+  }
 });
 qs("#copy-booking").addEventListener("click",async()=>{
   try{
