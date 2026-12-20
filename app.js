@@ -108,21 +108,35 @@ function safePhoto(src){
   try{const u=new URL(src,document.baseURI);return ["https:","http:","file:"].includes(u.protocol)?u.href:null}catch{return null}
 }
 const photos=Array.isArray(cfg.photos)?cfg.photos.filter(photo=>photo&&safePhoto(photo.src)):[];
-if(photos.length){
-  qs("#gallery-note").hidden=true;
-  for(const photo of photos){
-    const button=document.createElement("button");
-    button.type="button";button.className="gallery-photo";
-    const img=document.createElement("img");img.src=safePhoto(photo.src);img.alt=photo.title||"Fotografia z vystúpenia";img.loading="lazy";
-    button.append(img,textElement("span",photo.title||"Fotografia"));
-    button.addEventListener("click",()=>{
-      dialogImage.src=img.src;dialogImage.alt=img.alt;dialogCaption.textContent=img.alt;photoDialog.showModal();
-    });gallery.append(button);
-  }
-}else{
-  for(const [cls,label] of [["feature-about","DJ na pódiu"],["feature-music","Vinylové platne"],["feature-events","Tanečný parket"],["feature-gallery","Retro atmosféra"],["feature-video","Svetlá a pódiová technika"]]){
-    const el=document.createElement("div");el.className="gallery-photo illustrative "+cls;el.append(textElement("span",label));gallery.append(el);
-  }
+const galleryNote=qs("#gallery-note");
+galleryNote.hidden=photos.length>0;
+galleryNote.textContent="Fotografie budú doplnené.";
+for(const photo of photos){
+  const button=document.createElement("button");
+  button.type="button";button.className="gallery-photo";
+  const caption=typeof photo.title==="string"?photo.title.trim():"";
+  button.setAttribute("aria-label",caption?"Zobraziť fotografiu: "+caption:"Zobraziť fotografiu z galérie DJ TRNEC");
+  const img=document.createElement("img");
+  img.alt=caption||"Fotografia z galérie DJ TRNEC";
+  img.loading="lazy";
+  img.decoding="async";
+  const label=textElement("span",caption);
+  label.hidden=!caption;
+  img.addEventListener("error",()=>{
+    img.hidden=true;
+    label.textContent="Fotografiu sa nepodarilo načítať.";
+    label.hidden=false;
+    button.disabled=true;
+  },{once:true});
+  button.append(img,label);
+  img.src=safePhoto(photo.src);
+  button.addEventListener("click",()=>{
+    if(button.disabled)return;
+    dialogImage.src=img.src;dialogImage.alt=img.alt;
+    dialogCaption.textContent=caption;dialogCaption.hidden=!caption;
+    photoDialog.showModal();
+  });
+  gallery.append(button);
 }
 const contact=qs("#contact-details");
 if(validEmail(cfg.email)){
