@@ -8,8 +8,11 @@
   <title>DJ TRNEC – OLDIES EXPERIENCE</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music-player.css">
   <script defer src="config.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="music-config.js"></script>
+  <script defer src="music-player.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Preskočiť navigáciu</a>
@@ -138,6 +141,47 @@
       <div class="panel contact-panel"><h2>DJ TRNEC – OLDIES EXPERIENCE</h2><div id="contact-details"></div><div class="socials" data-socials></div><a class="cta cta-gold" href="#rezervacia">REZERVOVAŤ DJ-A</a></div>
     </section>
   </main>
+  <section class="mp-section" id="oldies-player" aria-label="DJ TRNEC – Oldies Player">
+    <div class="mp-shell">
+      <div class="mp-bar">
+        <div class="mp-ident">
+          <div class="mp-art" aria-hidden="true"><div class="mp-disc"><span></span></div></div>
+          <div class="mp-track-info">
+            <h2>DJ TRNEC <span>OLDIES PLAYER</span></h2>
+            <p id="mp-track-title">Načítavam zoznam skladieb…</p>
+            <p id="mp-track-position" class="mp-secondary"></p>
+          </div>
+        </div>
+        <div class="mp-center">
+          <div class="mp-controls" role="group" aria-label="Ovládanie prehrávania">
+            <button type="button" class="mp-button mp-mode" id="mp-shuffle" aria-label="Náhodné prehrávanie" aria-pressed="false" title="Náhodné prehrávanie">⇄</button>
+            <button type="button" class="mp-button" id="mp-prev" aria-label="Predchádzajúca skladba" title="Predchádzajúca skladba">|◀</button>
+            <button type="button" class="mp-button mp-play" id="mp-play" aria-label="Prehrať" title="Prehrať">▶</button>
+            <button type="button" class="mp-button" id="mp-next" aria-label="Nasledujúca skladba" title="Nasledujúca skladba">▶|</button>
+            <button type="button" class="mp-button mp-mode" id="mp-repeat" aria-label="Opakovanie vypnuté" aria-pressed="false" title="Opakovanie vypnuté">↻<span id="mp-repeat-one" hidden>1</span></button>
+          </div>
+          <div class="mp-progress">
+            <span id="mp-current">0:00</span>
+            <input id="mp-seek" type="range" min="0" max="0" value="0" step="0.1" disabled aria-label="Pozícia prehrávania">
+            <span id="mp-duration">–:––</span>
+          </div>
+        </div>
+        <div class="mp-side">
+          <div class="mp-volume">
+            <label for="mp-volume">Hlasitosť</label>
+            <div class="mp-volume-row"><button type="button" class="mp-button mp-mute" id="mp-mute" aria-label="Stíšiť" title="Stíšiť">♪</button><input id="mp-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Hlasitosť"><span id="mp-volume-label">70 %</span></div>
+          </div>
+          <button type="button" id="mp-toggle" class="mp-list-toggle" aria-expanded="false" aria-controls="mp-list-wrap">♫ ZOZNAM SKLADIEB <span>⌄</span></button>
+        </div>
+      </div>
+      <p class="mp-status" id="mp-status" role="status" aria-live="polite"></p>
+      <div class="mp-list-wrap" id="mp-list-wrap" hidden>
+        <h3>Zoznam skladieb</h3>
+        <ol id="mp-list"></ol>
+      </div>
+      <audio id="mp-audio" preload="none"></audio>
+    </div>
+  </section>
   <footer class="footer">
     <div class="footer-brand"><strong>DJ TRNEC – OLDIES EXPERIENCE</strong><span>70’s • 80’s • 90’s • Eurodisco • Millennium</span></div>
     <p class="thanks">Ďakujem, že ste so mnou! <span>♡</span></p>
