@@ -9,7 +9,7 @@
   const seek = get("mp-seek"), current = get("mp-current"), duration = get("mp-duration");
   const volume = get("mp-volume"), volumeLabel = get("mp-volume-label"), mute = get("mp-mute");
   const toggle = get("mp-toggle"), listWrap = get("mp-list-wrap"), list = get("mp-list");
-  const musicRoot = new URL("assets/music/", document.baseURI);
+  const musicRoot = new URL("assets/assets/music/", document.baseURI);
   const tracks = (Array.isArray(window.DJ_MUSIC) ? window.DJ_MUSIC : [])
     .filter(t => t && typeof t.file === "string" && /^[^/\\]+\.mp3$/i.test(t.file))
     .map(t => ({
