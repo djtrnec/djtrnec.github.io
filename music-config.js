@@ -4,5 +4,3 @@ window.DJ_MUSIC = [
     file: "DJ TRNEC - MADONNA&QUEEN .mp3"
   }
 ];
-
-const musicRoot = new URL("assets/assets/music/", document.baseURI);
