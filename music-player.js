@@ -17,7 +17,7 @@
       url: new URL(encodeURIComponent(t.file), musicRoot).href
     }));
   let selected=0, loaded=-1, order=tracks.map((_,i)=>i), shuffled=false, repeatMode=0, playAttempt=0;
-  let previousVolume=.7;
+  let previousVolume=.35;
   const items=[];
   const setStatus=(message="",error=false)=>{
     status.textContent=message;
@@ -63,7 +63,7 @@
     updatePlaying();
     updateTime();
   }
-  async function start(){
+  async function start(automatic=false){
     if(!tracks.length)return;
     const attempt=++playAttempt;
     if(loaded!==selected){
@@ -77,7 +77,11 @@
       if(attempt===playAttempt)setStatus("");
     }catch(error){
       if(attempt!==playAttempt)return;
-      setStatus(error?.name==="NotAllowedError"?"Prehliadač zablokoval prehrávanie. Skúste opäť stlačiť Prehrať.":"Skladbu sa nepodarilo prehrať. Skontrolujte nahraný MP3 súbor alebo skúste inú skladbu.",true);
+      if(error?.name==="NotAllowedError"){
+        setStatus(automatic?"Prehliadač nepovolil automatické prehrávanie so zvukom. Kliknite na ▶ Prehrať.":"Prehliadač zablokoval prehrávanie. Skúste opäť stlačiť Prehrať.");
+      }else{
+        setStatus("Skladbu sa nepodarilo prehrať. Skontrolujte nahraný MP3 súbor alebo skúste inú skladbu.",true);
+      }
     }
     if(attempt===playAttempt)updatePlaying();
   }
@@ -150,7 +154,7 @@
   seek.addEventListener("input",()=>{
     if(!seek.disabled&&Number.isFinite(audio.duration))audio.currentTime=Math.max(0,Math.min(audio.duration,Number(seek.value)));
   });
-  audio.volume=.7;
+  audio.volume=.35;
   function updateVolume(){
     const level=audio.muted?0:Math.round(audio.volume*100);
     volume.value=String(level);volumeLabel.textContent=level+" %";
@@ -165,7 +169,7 @@
   });
   mute.addEventListener("click",()=>{
     if(audio.muted||audio.volume===0){
-      if(audio.volume===0)audio.volume=previousVolume||.7;
+      if(audio.volume===0)audio.volume=previousVolume||.35;
       audio.muted=false;
     }else{previousVolume=audio.volume;audio.muted=true;}
     updateVolume();
@@ -201,4 +205,6 @@
   audio.addEventListener("volumechange",updateVolume);
   updateSelection();
   updateVolume();
+  // Skús prehrávanie po načítaní. Rešpektuj blokovanie automatického zvuku v prehliadači.
+  if(tracks.length) void start(true);
 })();
